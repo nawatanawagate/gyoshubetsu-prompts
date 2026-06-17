@@ -1,0 +1,1742 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<title>小売・サービス業のための AIプロンプト集</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#1565c0; --brand-d:#0d47a1; --brand-soft:#e8f1fb; --brand-mid:#42a5f5;
+  --ink:#1a2536; --text:#36414f; --soft:#6b7684;
+  --warn:#c62828; --yellow:#fff8e1; --yellow-bd:#ffe082;
+  --bg:#f5f8fc; --card:#fff; --border:#dde6f0; --code-bg:#1f2733; --code-tx:#e9eef5;
+  --font:'Noto Sans JP','Meiryo UI',sans-serif; --mono:'JetBrains Mono','Courier New',monospace;
+  --sb:264px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{background:var(--bg);font-family:var(--font);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--brand-d);text-decoration:none}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sb);background:#fff;border-right:1px solid var(--border);overflow-y:auto;padding:22px 14px;z-index:100}
+.brand{font-weight:900;font-size:17px;color:var(--ink);padding:0 6px 14px;border-bottom:2px solid var(--brand);margin-bottom:14px}
+.brand small{display:block;color:var(--soft);font-weight:500;font-size:11px;margin-top:4px}
+.nav-link{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:8px;color:var(--text);font-size:13.5px;font-weight:500;margin-bottom:2px}
+.nav-link:hover{background:var(--brand-soft);color:var(--brand-d)}
+.nav-ic{font-size:15px}
+.sb-foot{margin-top:16px;padding:12px 8px;border-top:1px solid var(--border);font-size:11px;color:var(--soft)}
+.main{margin-left:var(--sb);padding:0 0 80px}
+.hero{background:linear-gradient(135deg,var(--brand) 0%,var(--brand-d) 100%);color:#fff;padding:46px 40px 40px}
+.hero h1{font-size:30px;font-weight:900;letter-spacing:.02em;margin-bottom:10px}
+.hero p{font-size:15px;opacity:.95;max-width:760px}
+.hero .meta{margin-top:16px;font-size:12.5px;opacity:.9}
+.howto{margin:26px 40px 0;background:var(--yellow);border:1px solid var(--yellow-bd);border-radius:12px;padding:16px 20px}
+.howto b{color:var(--brand-d)}
+.howto ul{margin:8px 0 0 18px;font-size:13.5px}
+.wrap{padding:8px 40px 0}
+.cat{margin-top:34px;scroll-margin-top:14px}
+.cat-head{border-bottom:2px solid var(--brand-soft);padding-bottom:8px;margin-bottom:16px}
+.cat-head h2{font-size:21px;font-weight:900;color:var(--ink);display:flex;align-items:center;gap:10px}
+.cat-ic{font-size:22px}
+.cat-desc{font-size:13px;color:var(--soft);margin-top:4px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin-bottom:14px;box-shadow:0 1px 6px rgba(21,101,192,.05)}
+.card-top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.card-title{font-size:16px;font-weight:700;color:var(--ink)}
+.badge{font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px;white-space:nowrap}
+.t-simple{background:var(--brand-soft);color:var(--brand-d)}
+.t-struct{background:#e3f0fb;color:#1565c0}
+.t-info{background:#fdecea;color:var(--warn)}
+.scene{font-size:12.5px;color:var(--soft);margin-bottom:10px}
+.prompt-wrap{position:relative}
+.prompt{background:var(--code-bg);color:var(--code-tx);font-family:var(--mono);font-size:13px;line-height:1.65;padding:14px 16px;border-radius:9px;white-space:pre-wrap;word-break:break-word}
+.copy-btn{position:absolute;top:10px;right:10px;background:var(--brand-mid);color:#fff;border:0;border-radius:7px;padding:6px 13px;font-size:12px;font-weight:700;cursor:pointer;font-family:var(--font);transition:.15s}
+.copy-btn:hover{background:var(--brand)}
+.copy-btn.done{background:#2e7d32}
+.tip{margin-top:10px;font-size:12px;color:var(--text);background:#eef6ff;border-left:3px solid var(--brand-mid);border-radius:0 6px 6px 0;padding:8px 12px;line-height:1.5}
+.tip b{color:var(--brand-d)}
+.dl-btn{display:inline-flex;align-items:center;gap:6px;margin-top:12px;background:var(--brand-d);color:#fff;border-radius:8px;padding:10px 16px;font-size:12.5px;font-weight:700;text-decoration:none;line-height:1.4}
+.dl-btn:hover{background:var(--brand)}
+.dl-note{font-size:11px;color:var(--soft);margin-top:7px}
+.card.feat{border:2px solid var(--brand);box-shadow:0 2px 10px rgba(21,101,192,.12)}
+.notice{margin:18px 40px 0;background:#fdecea;border:1px solid #f3c9c4;border-left:5px solid var(--warn);border-radius:12px;padding:14px 20px}
+.notice-t{font-weight:900;color:var(--warn);font-size:15px;margin-bottom:6px}
+.notice ul{margin:0 0 0 18px;font-size:13px;color:var(--text)}
+.notice b{color:var(--ink)}
+.guide{background:var(--brand-soft);border:1px solid #cfe0f3;border-radius:12px;padding:14px 18px;margin-bottom:16px}
+.guide-t{font-weight:800;color:var(--brand-d);font-size:14.5px;margin-bottom:10px}
+.grow{display:flex;gap:12px;padding:5px 0;border-bottom:1px dashed #d4e2f2;align-items:baseline}
+.grow:last-of-type{border-bottom:0}
+.gax{flex:0 0 116px;font-weight:700;color:#fff;background:var(--brand-mid);border-radius:6px;padding:3px 8px;text-align:center;font-size:12px}
+.guide-rows{font-size:13px;color:var(--text)}
+.guide-ex{margin-top:10px;font-size:12.5px;color:var(--soft);background:#fff;border-radius:6px;padding:8px 12px}
+.top-btn{position:fixed;right:20px;bottom:20px;background:var(--brand);color:#fff;border:0;border-radius:50%;width:48px;height:48px;font-size:18px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2);z-index:90}
+@media(max-width:820px){
+  .sidebar{position:static;width:auto;height:auto;border-right:0;border-bottom:1px solid var(--border)}
+  .main{margin-left:0}
+  .hero{padding:34px 22px 28px}.hero h1{font-size:24px}
+  .howto,.notice,.wrap{margin-left:0;margin-right:0;padding-left:18px;padding-right:18px}
+  .nav-link{display:inline-flex;font-size:12.5px}
+}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand">小売・サービス業のための<br>AIプロンプト集<small>NAWAGATE株式会社</small></div>
+  <nav>
+<a href="#a" class="nav-link"><span class="nav-ic">🧑‍💼</span>A. 接客・お客様対応</a>
+<a href="#b" class="nav-link"><span class="nav-ic">📣</span>B. 販促・SNS・発信</a>
+<a href="#c" class="nav-link"><span class="nav-ic">🏷️</span>C. 商品・サービスの説明づくり</a>
+<a href="#d" class="nav-link"><span class="nav-ic">🖼️</span>D. 画像生成</a>
+<a href="#e" class="nav-link"><span class="nav-ic">🧾</span>E. 店舗運営・事務</a>
+<a href="#f" class="nav-link"><span class="nav-ic">📊</span>F. 経営・分析・振り返り</a>
+<a href="#g" class="nav-link"><span class="nav-ic">🚚</span>G. 仕入れ・在庫・季節</a>
+<a href="#h" class="nav-link"><span class="nav-ic">👥</span>H. スタッフ・採用・育成</a>
+<a href="#i" class="nav-link"><span class="nav-ic">🔒</span>I. 安全に使うガイド</a>
+  </nav>
+  <div class="sb-foot">スマホは「コピー」→ Gemini / ChatGPT に貼り付け。<br>■■は自分のお店・商品に置きかえて使ってください。</div>
+</aside>
+<main class="main">
+  <header class="hero">
+    <h1>小売・サービス業のための AIプロンプト集</h1>
+    <p>スマホの Gemini / ChatGPT にそのまま貼って使える、現場ですぐ役立つプロンプト集。接客・販促・画像生成から、お店の経営まで。</p>
+    <div class="meta">全 106 本 ／ 9 カテゴリ ｜ 簡易プロンプト＋構造化プロンプト ｜ 業種別講習会</div>
+  </header>
+  <div class="howto">
+    <b>使い方（はじめにお読みください）</b>
+    <ul>
+      <li><b>そのまま使わず、アレンジを。</b>「コピー」→ Gemini / ChatGPT に貼り付け、■■ を自分のお店・商品・サービスに置きかえてください。言い回しもお店らしく。</li>
+      <li><b>画像系は写真の添付を推奨。</b>商品やお店の写真を添えると、実物に近い仕上がりになります。</li>
+      <li><b>安全に利用するために。</b>お客様情報は入れない・学習させない設定を。<a href="#i">→ 安全に使うガイド（I）を見る</a></li>
+      <li>うまくいかない時は「もっと短く」「やさしく」と言い直すと整います。</li>
+      <li><b>データが多いときは、</b>下に貼る代わりに <b>CSV・Excel を添付</b>、または <b>Google ドライブ・NotebookLM にアップして呼び出す</b> でもOK。</li>
+    </ul>
+  </div>
+  <div class="notice">
+    <div class="notice-t">⚠️ 安全に使うために（必ずお読みください）</div>
+    <ul>
+      <li><b>お客様の個人情報・取引先の機密は入力しない。</b></li>
+      <li><b>無料版は会話が学習に使われることがあります。</b>事業の情報を扱う前にオプトアウト設定を。</li>
+      <li><b>AIの回答は間違うことがあります（ハルシネーション）。</b>必ず人の目で最終確認を。</li>
+      <li>詳しくは <a href="#i">→ I. 安全に使うガイド</a> をご覧ください。</li>
+    </ul>
+  </div>
+  <div class="wrap">
+<section id="a" class="cat">
+  <div class="cat-head">
+    <h2><span class="cat-ic">🧑‍💼</span>A. 接客・お客様対応</h2>
+    <p class="cat-desc">お礼・お詫び・問い合わせ・予約・ギフト相談など、お客様への言葉づくり</p>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">ご購入のお礼メッセージ</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 お礼カードの文面をすぐ作りたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">■■（商品・サービス）をご利用のお客様への、手書きカード用のお礼メッセージを作って。
+使い方やお手入れの一言を添えて、あたたかい雰囲気で120字くらいで。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>商品名やお客様との会話の一言を添えると、心のこもった文章になります。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">クレームの一次対応</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 お怒りのお客様にまず返信したい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">「■■に不満があった」とお怒りのお客様への一次返信を作って。
+まずお詫びし、状況を伺う姿勢で。丁寧でやわらかい言葉で。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>「何が・いつ・どうだったか」の事実を具体的に入れると、的確な返信に。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">ギフト相談への返信</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 予算と用途を聞いて提案したい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">予算■■円の贈り物相談メッセージへの返信を作って。
+おすすめを2案添えて、押しつけずやさしい言葉で。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>「贈る相手・好み・シーン」を足すと、提案がぐっと的確になります。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">予約・来店の確認メッセージ</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 予約確認をていねいに送りたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">■■（予約・ご来店）の確認メッセージを作って。日時・人数・お願い事項を入れて、親しみやすく短く。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>キャンセル規定・持ち物・アクセスも入れると親切な確認文に。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">接客Q&amp;A集を作る</div>
+      <span class="badge t-struct">構造化</span>
+    </div>
+    <div class="scene">💡 よくある質問の答えを用意したい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">#役割
+あなたは10年現場に立つ、■■（業種）の接客のプロです。
+
+#依頼
+お客様からよくある質問の回答集を作ってください。
+
+#条件
+・はじめてのお客様向け／専門用語はかみくだく
+
+#出力形式
+・Q&amp;A形式で10問／各回答は2〜3文</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>実際によく聞かれる質問を3つ例示すると、現場に合った回答集に。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">やさしい多言語の一言</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 外国人のお客様に説明したい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">■■（商品・サービス）の案内を、やさしい英語と日本語の併記で短く作って。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>対応したい言語（英語・中国語 等）を指定すると精度が上がります。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">LINEの問い合わせ返信</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 LINEに来た質問に返したい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">「■■について教えて」というLINEの問い合わせに、親しみやすく短く返信して。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>営業時間や場所などお店の基本情報を渡すと、正確に答えられます。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">お詫び・お知らせ文</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 臨時休業や品切れを伝えたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">■■（臨時休業・品切れ・遅延 等）のお知らせを作って。お詫びと今後の対応を添えて、落ち着いた言葉で。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>理由・期間・代替案を入れると、納得感のあるお知らせに。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">リピーターへのご無沙汰連絡</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 久しぶりのお客様に連絡したい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">■■（店名・業種）から、しばらくご来店のないお客様への、季節のあいさつと再来店のきっかけになる一言を作って。押しつけずに。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>前回ご利用の商品や時期を足すと、特別感が出ます。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">電話対応の言い回し</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 電話での受け答えを整えたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">■■（予約・問い合わせ・クレーム）の電話を受けたときの、丁寧な受け答えの台本を作って。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>よくある状況（混雑時・不在時 等）を伝えると実戦的になります。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">接客ロールプレイの相手</div>
+      <span class="badge t-struct">構造化</span>
+    </div>
+    <div class="scene">💡 接客の練習をしたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">#役割
+あなたは来店したお客様です。
+
+#依頼
+■■（業種）の接客練習の相手になってください。
+
+#条件
+・1往復ずつ会話／私の受け答えに簡単な改善コメントも
+
+#出力形式
+・お客様のセリフ → 私の番、の繰り返し</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>難しいお客様（クレーム・優柔不断 等）を指定すると練習になります。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">お客様の声への返信</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 口コミ・レビューに返事したい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">下に貼るお店への口コミへの返信を作って。良い点へのお礼と、いただいた指摘への前向きな一言を、丁寧に短く。
+
+■■（口コミを貼り付け）</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>お店の名前やスタッフ名を入れると、温かみのある返信に。</div>
+  </div>
+</section>
+<section id="b" class="cat">
+  <div class="cat-head">
+    <h2><span class="cat-ic">📣</span>B. 販促・SNS・発信</h2>
+    <p class="cat-desc">POP・チラシ・Instagram・LINE・キャッチコピーなど集客の発信</p>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">商品POP・値札の説明文</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 売り場のPOPをすぐ作りたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">当店の人気商品「■■」のPOPを作って。お客様向けに、おすすめ理由・使い方・お得感を、やさしい言葉で120字くらいで。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>価格・産地・こだわりを足すと、説得力のあるPOPに。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">Instagramの投稿文</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 インスタの文章を3案ほしい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">「■■（季節のおすすめ・新商品 等）」のInstagram投稿文を3案。やさしい言葉で、絵文字つき。ハッシュタグも5個つけて。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>写真の内容とターゲットを伝えると、刺さる投稿になります。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">チラシの構成案</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 チラシのたたき台がほしい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">「■■フェア」のA4チラシの構成案を作って。キャッチコピー・見出し・載せる要素を提案して。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>目玉商品・特典・期間を入れると、具体的なチラシに。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">キャッチコピー5案</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 思わず足を止める一言がほしい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">「■■（商品・サービス）」の、思わず気になるキャッチコピーを5案。短く・親しみやすく。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>「誰に・何を一番伝えたいか」を書くと、刺さるコピーに。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">LINE配信文</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 再来店をうながしたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">リピーター向けに、■■（季節のおすすめ商品）の案内と再来店クーポンのLINE配信文を作って。親しみやすく150字くらいで。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>特典の内容と期限を具体的に入れると、来店につながります。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">季節フェアの告知一式</div>
+      <span class="badge t-struct">構造化</span>
+    </div>
+    <div class="scene">💡 媒体ごとにまとめて作りたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">#役割
+あなたは“売れる販促”を作り続けてきた、お店の販促のプロです。
+
+#依頼
+季節フェアの告知を、媒体ごとに一式そろえて。
+
+#条件
+・期間：■■〜■■／対象：主なお客様層／親しみやすいトーン
+
+#出力形式
+・チラシ用キャッチ＋本文
+・Instagram投稿3案（絵文字つき）
+・LINE配信文（150字）</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>目玉・割引・対象客を埋めると、媒体ごとに一貫した告知に。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">ブログ記事の構成</div>
+      <span class="badge t-struct">構造化</span>
+    </div>
+    <div class="scene">💡 お店のブログを書きたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">#役割
+あなたは検索で読まれる文章に強い、■■（業種）のオーナーです。
+
+#依頼
+「■■の選び方」のブログ記事構成を作って。
+
+#条件
+・はじめての方向け／スマホで読みやすく
+
+#出力形式
+・見出し（H2・H3）＋各要点を箇条書き</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>読者の悩みや検索キーワードを足すと、読まれる構成に。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">X(旧Twitter)の短い投稿</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 短い告知を作りたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">「■■」の告知を、140字以内のX投稿で3案。絵文字を少しだけ、親しみやすく。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>リンクやタグの方向性を添えると、拡散しやすくなります。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">Googleマップのお店紹介文</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 ビジネスプロフィールを整えたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">Googleビジネスプロフィール用に、当店（■■・業種）の紹介文を作って。特徴・こだわり・アクセスを、検索で見つけてもらいやすく200字くらいで。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>強み・受賞歴・最寄り駅を入れると、検索で目立ちます。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">チラシのキャッチ違い3案</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 訴求の切り口を変えたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">「■■フェア」のチラシ用キャッチを、①お得感②季節感③限定感 の3つの切り口で1案ずつ作って。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>商品の一番の魅力を伝えると、切り口が際立ちます。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">お客様の声の紹介文</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 口コミを販促に使いたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">いただいた口コミ（下に貼る）を、お店のSNS・チラシで紹介できる短い紹介文に整えて。お客様が特定されない形で。
+
+■■（口コミを貼り付け）</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>どんな点を褒められたかを残すと、信頼感のある紹介に。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">メルマガの本文</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 メール配信の文章がほしい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">■■（新商品・イベント）を伝えるメルマガ本文を作って。件名案3つと、本文（300字程度・行動をうながす一言つき）。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>読者にしてほしい行動（来店・予約）を明確にすると効果的。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">季節の挨拶＋告知</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 季節感のある発信をしたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">■■（季節・歳時記）にちなんだ、季節の挨拶と当店の一押しを組み合わせたSNS投稿を作って。やさしく、絵文字つきで。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>今の季節やお店の旬を入れると、季節感が出ます。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">スタンプカード・特典の案内</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 リピート施策を告知したい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">■■（スタンプカード・次回割引 等）の特典案内文を作って。お得感が伝わり、来店したくなる言葉で短く。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>特典の条件やお得度を数字で入れると魅力が伝わります。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">動画・リールの台本</div>
+      <span class="badge t-struct">構造化</span>
+    </div>
+    <div class="scene">💡 短い動画の構成がほしい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">#役割
+あなたは短尺動画で“最初の2秒”をつかむのが得意なSNS運用のプロです。
+
+#依頼
+「■■」を紹介する15〜30秒のリール台本を作って。
+
+#条件
+・スマホ縦型／字幕前提／最初の2秒で引きつける
+
+#出力形式
+・カット割り（秒数・映すもの・字幕）</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>見せたい商品と撮れる素材を伝えると、作りやすい台本に。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">ハッシュタグの提案</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 タグ選びに迷う</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">「■■（商品・地域・業種）」の投稿に合うハッシュタグを、大・中・小の規模をまぜて15個提案して。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>地域名や商品ジャンルを入れると、地元に届くタグに。</div>
+  </div>
+</section>
+<section id="c" class="cat">
+  <div class="cat-head">
+    <h2><span class="cat-ic">🏷️</span>C. 商品・サービスの説明づくり</h2>
+    <p class="cat-desc">商品説明・メニュー・サービス案内・Q&amp;A・比較・選び方</p>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">商品・サービスのお悩みQ&amp;A</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 よくある疑問に答えたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">「■■（商品・サービス）でよくあるお悩み」を、考えられる原因と対処を5つ、はじめての方にもわかるように教えて。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>実際の質問やお客様の困りごとを足すと、現場向きになります。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">商品説明文をまとめて作る</div>
+      <span class="badge t-struct">構造化</span>
+    </div>
+    <div class="scene">💡 複数商品の説明を一気に</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">#役割
+あなたは“売れる販促”を作り続けてきた、お店の販促のプロです。
+
+#依頼
+入荷した商品の説明文を、まとめて作って。
+
+#条件
+・商品：■■／■■／■■（3点）
+・各120字以内／お客様にやさしく
+・おすすめ理由・使い方・お得感を入れる
+
+#出力形式
+・商品ごとに見出し＋本文／最後に一覧の表でも</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>各商品の特徴と価格を箇条書きで渡すと、精度が上がります。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">選び方ガイド</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 迷うお客様の背中を押したい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">「■■（商品・サービス）の選び方」を、目的・予算・好み別に、はじめての方にもわかるように整理して。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>品ぞろえや価格帯を伝えると、自店に合ったガイドに。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">比較表を作る</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 違いをわかりやすく見せたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">「■■」と「■■」の違いを、お客様向けに比較表で。価格・特徴・おすすめの人 の観点で。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>比べたい観点（価格・性能・用途）を指定すると分かりやすく。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">用語をやさしく言いかえ</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 専門用語をかみくだきたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">次の説明文を、専門用語を使わず、はじめてのお客様にもわかる言葉に書きなおして。
+
+■■（説明文を貼り付け）</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>読み手（初心者・年配 等）を伝えると、ちょうどよい易しさに。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">使い方・お手入れの説明</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 買った後の案内を用意したい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">「■■（商品）」の使い方とお手入れのポイントを、やさしい言葉で箇条書き5つにまとめて。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>商品の素材や注意点を足すと、正確な案内になります。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">サービスメニューの紹介文</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 メニュー表の文章を整えたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">当店の「■■（メニュー・コース・プラン）」の紹介文を作って。内容・所要時間・こんな方におすすめ、を短く魅力的に。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>料金・所要時間・対象を入れると、選ばれる紹介に。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">FAQページの原稿</div>
+      <span class="badge t-struct">構造化</span>
+    </div>
+    <div class="scene">💡 ホームページのよくある質問を作りたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">#役割
+あなたはお客様対応の経験が豊富な、■■（業種）の店主です。
+
+#依頼
+ホームページ用のよくある質問（FAQ）を作って。
+
+#条件
+・予約／支払い／キャンセル／アクセス を含む
+
+#出力形式
+・Q&amp;A形式で10問／回答は2〜3文</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>実際の問い合わせを渡すと、現実に即したFAQに。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">おすすめの組み合わせ提案</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 セット販売を提案したい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">「■■」を買うお客様におすすめの、相性のよい組み合わせ（セット）を3つ、理由つきで提案して。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>在庫や売れ筋を伝えると、現実的なセット提案に。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">ギフト用の説明・メッセージ例</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 贈り物向けの言葉を添えたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">「■■」を贈り物に選ぶ方向けに、商品の魅力と、添えるメッセージカードの文例を2つ作って。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>贈るシーン（誕生日・お礼 等）を指定すると的確に。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">サイズ・数量の目安案内</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 どれくらい必要か聞かれる</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">「■■（商品・サービス）」の、人数・用途別の数量やサイズの目安を、お客様にわかりやすく案内する文章を作って。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>商品の規格や人数の幅を渡すと、的確な目安に。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">プロの豆知識コラム</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 信頼につながる発信をしたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">「■■（商品・業種）」に関するプロならではの豆知識を、お客様が「へえ」と思う形で3つ、やさしく紹介して。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>あなたならではの経験や失敗談を足すと、説得力が段違いに。</div>
+  </div>
+</section>
+<section id="d" class="cat">
+  <div class="cat-head">
+    <h2><span class="cat-ic">🖼️</span>D. 画像生成</h2>
+    <p class="cat-desc">商品写真・モデル写真・チラシ画像・SNS画像をスマホで作る</p>
+  </div>
+  <div class="guide">
+    <div class="guide-t">🎨 画像がうまくなる「修飾子」 — プロンプトの最後に2〜3個 足すだけ</div>
+    <div class="guide-rows">
+      <div class="grow"><span class="gax">明るさ・光</span><span>明るい自然光／やわらかい光／逆光は避けて明るく</span></div>
+      <div class="grow"><span class="gax">背景</span><span>白背景／木目のテーブル／ナチュラルな無地</span></div>
+      <div class="grow"><span class="gax">画質</span><span>4K／高画質／プロのカメラで／フォトリアルに</span></div>
+      <div class="grow"><span class="gax">構図・サイズ</span><span>正方形1:1／Instagram縦長4:5／寄りで・余白多め</span></div>
+      <div class="grow"><span class="gax">雰囲気</span><span>ナチュラル／上品／シズル感／あたたかい</span></div>
+    </div>
+    <div class="guide-ex">例：「この商品を木のテーブルに置いた写真にして。<b>ナチュラル・白背景・自然光・4Kで。</b>」</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">商品を暮らしのシーンに合成</div>
+      <span class="badge t-info">情報・ガイド</span>
+    </div>
+    <div class="scene">💡 手持ちの商品写真を活かす（写真を添付）</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">この商品を、家族の食卓に並べた写真にして。
+家庭料理と一緒に、自然光で、家族の団らんが伝わるあたたかい雰囲気で。Instagram用に正方形1:1で。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>置きたい場所や季節を指定すると、世界観が決まります。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">モデルが使う・持つ写真</div>
+      <span class="badge t-info">情報・ガイド</span>
+    </div>
+    <div class="scene">💡 人が使うイメージ（写真を添付）</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">この商品を持つ（使う）イメージ写真を作って。顔ははっきり出さず、手元と商品を主役に。
+ナチュラルで明るい自然光。Instagram用に縦長4:5で。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>年代・雰囲気・手元の角度を伝えると、理想に近づきます。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">複数素材から完成イメージ</div>
+      <span class="badge t-info">情報・ガイド</span>
+    </div>
+    <div class="scene">💡 ギフト・セットの完成形（写真を添付）</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">添付した■■・■■・■■を組み合わせた、ギフトの詰め合わせ完成イメージを3パターン。上品で華やかな雰囲気で。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>組み合わせ点数とテイストを指定すると、きれいに整います。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">日本語チラシ画像</div>
+      <span class="badge t-info">情報・ガイド</span>
+    </div>
+    <div class="scene">💡 文字入りチラシを作る（モデルは3.5 Flash）</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">「■■フェアのA4チラシ画像」を作って。商品写真・価格・期間を、写真つきでやさしく。店名は■■。
+※日本語の文字化けを減らすため賢いモデルで。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>店名・価格・期間を正確に書くと、そのまま使える仕上がりに。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">EC・ネット用の商品写真</div>
+      <span class="badge t-info">情報・ガイド</span>
+    </div>
+    <div class="scene">💡 通販に載せる写真がほしい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">添付した商品写真を、ECサイト用のきれいな商品写真にして。背景は清潔感のある白（またはナチュラルな無地）、商品にピントを合わせ背景は軽くぼかす。明るい自然光・やわらかい影で、商品がはっきり際立つように。正方形1:1・高画質で。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>背景色とサイズ（1:1 等）を指定すると、モール規格に合います。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">商品を“使うシーン”で見せる（体験）</div>
+      <span class="badge t-info">情報・ガイド</span>
+    </div>
+    <div class="scene">💡 使って楽しむ体験シーンを作る（写真を添付）</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">この商品を、お客様が街なかや暮らしの中で使って楽しんでいるシーンの写真にして。顔ははっきり出さず、商品と全体の雰囲気を主役に。自然光で明るくおしゃれに。Instagram用に縦長4:5で。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>使う場所・季節・客層を足すと、リアルな体験感に。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">料理を“シズル写真”で魅せる（飲食）</div>
+      <span class="badge t-info">情報・ガイド</span>
+    </div>
+    <div class="scene">💡 できたての“おいしそう”を作る（写真を添付）</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">添付した料理写真を、できたての“シズル”シーンにして。湯気・照り・とろけるチーズなどを強調し、明るい自然光でおいしそうに。カフェ風の木のプレートで、SNS用に縦長4:5で。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>湯気・照り・寄り など欲しい演出を一言添えると◎。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">季節・イベント装飾の写真</div>
+      <span class="badge t-info">情報・ガイド</span>
+    </div>
+    <div class="scene">💡 季節感のある画像がほしい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">この商品を、■■（季節・イベント）の装飾の中に置いた写真にして。明るく華やかに。SNS用に正方形で。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>季節やイベント名を具体的に入れると映えます。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">背景を変える</div>
+      <span class="badge t-info">情報・ガイド</span>
+    </div>
+    <div class="scene">💡 撮った写真の背景だけ変えたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">この写真の背景を「■■（白い壁・木目・屋外 等）」に変えて。商品はそのまま、自然な仕上がりで。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>変えたい背景（白壁・木目 等）を具体名で指定すると一発で。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">ロゴ・看板のラフ案</div>
+      <span class="badge t-info">情報・ガイド</span>
+    </div>
+    <div class="scene">💡 デザインのたたき台がほしい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">「■■（店名）」のお店のロゴ案を、シンプル・親しみやすい・上品の3方向で作って。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>お店の雰囲気や好きな色を伝えると、方向が定まります。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">SNSバナー・サムネ</div>
+      <span class="badge t-info">情報・ガイド</span>
+    </div>
+    <div class="scene">💡 告知バナーを作りたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">「■■（セール・イベント）」のSNS告知バナーを作って。短いキャッチを大きく、目を引く配色で。横長で。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>一番見せたい言葉と配色を指定すると、目を引きます。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">手書きメモから清書画像</div>
+      <span class="badge t-info">情報・ガイド</span>
+    </div>
+    <div class="scene">💡 手書きをきれいにしたい（写真を添付）</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">添付した手書きの■■（お知らせ・メニュー）を、読みやすくきれいなデザイン画像にして。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>文字をそのまま使うか整えるかを伝えると、意図どおりに。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">商品の色違い・バリエーション</div>
+      <span class="badge t-info">情報・ガイド</span>
+    </div>
+    <div class="scene">💡 展開イメージを見たい（写真を添付）</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">この商品の色違い（■■・■■・■■）のイメージ画像を作って。並べて見比べられる形で。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>展開したい色や素材を挙げると、見比べやすくなります。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">お店の外観・内観イメージ</div>
+      <span class="badge t-info">情報・ガイド</span>
+    </div>
+    <div class="scene">💡 改装や演出の参考にしたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">「■■（業種）」の、明るく入りやすいお店の外観（内観）イメージを作って。■■な雰囲気で。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>雰囲気（ナチュラル・高級 等）を足すと、方向が定まります。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">ポイントカード・ショップカード</div>
+      <span class="badge t-info">情報・ガイド</span>
+    </div>
+    <div class="scene">💡 カードのデザイン案がほしい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">「■■（店名）」のショップカードのデザイン案を作って。表に店名・ロゴ風、裏に連絡先・地図枠。上品に。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>載せる情報（連絡先・地図 等）を伝えると実用的に。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">メニュー表のデザイン画像</div>
+      <span class="badge t-info">情報・ガイド</span>
+    </div>
+    <div class="scene">💡 メニューをおしゃれにしたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">「■■」のメニュー表のデザイン画像を作って。読みやすく、お店の雰囲気に合う配色で。A4縦で。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>品数・価格・お店の色を渡すと、すぐ使える形に。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">写真の明るさ・色を整える</div>
+      <span class="badge t-info">情報・ガイド</span>
+    </div>
+    <div class="scene">💡 暗い写真を魅力的に（写真を添付）</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">この商品写真を、もっと明るく・おいしそう（魅力的）に見えるように整えて。自然な範囲で。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>「もっと明るく・おいしそうに」など仕上がりの方向を一言。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">のぼり・ポスターのラフ</div>
+      <span class="badge t-info">情報・ガイド</span>
+    </div>
+    <div class="scene">💡 店頭販促物を作りたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">「■■（セール・新商品）」ののぼり（ポスター）のラフ案を作って。遠くからでも読める大きな文字で。縦長で。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>一番大きく出す言葉を指定すると、遠目でも伝わります。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">季節の挨拶画像（SNS用）</div>
+      <span class="badge t-info">情報・ガイド</span>
+    </div>
+    <div class="scene">💡 季節のあいさつ投稿に</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">「■■（季節の挨拶）」のSNS用画像を作って。やさしい雰囲気で、短いメッセージを添えて。正方形で。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>季節と添える言葉を入れると、温かみが出ます。</div>
+  </div>
+</section>
+<section id="e" class="cat">
+  <div class="cat-head">
+    <h2><span class="cat-ic">🧾</span>E. 店舗運営・事務</h2>
+    <p class="cat-desc">メール・議事録・マニュアル・文書・要約など日々の事務</p>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">メールの下書き</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 取引先へのメールを作りたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">■■（取引先・お客様）への「■■（依頼・お礼・連絡）」のメール下書きを作って。丁寧でわかりやすく。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>相手との関係や用件の経緯を足すと、過不足ない文面に。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">議事録をまとめる</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 会議メモを整えたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">次のメモを議事録に整えて。決定事項・宿題（担当・期限）・次回予定に分けて。
+
+■■（メモを貼り付け）</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>決めたいことや参加者を伝えると、要点が締まります。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">長い文章・資料の要約</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 長文を短くしたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">次の文章を、要点3つ＋一言まとめに要約して。
+
+■■（文章を貼り付け）</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>何のために要約するか（目的）を添えると的確に。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">業務マニュアルの下書き</div>
+      <span class="badge t-struct">構造化</span>
+    </div>
+    <div class="scene">💡 手順書を作りたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">#役割
+あなたは新人教育が得意な、■■（業種）のベテラン店長です。
+
+#依頼
+「■■（開店準備・レジ締め 等）」の手順マニュアルを作って。
+
+#条件
+・新人が一人でできるように／注意点も
+
+#出力形式
+・番号つき手順／最後にチェックリスト</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>実際の手順や使う道具を渡すと、現場で使える手順書に。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">手書きメモ・表を整える</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 メモを表にしたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">次の手書きメモ（下に貼る）を、見やすい表に整理して。Excelに貼れる形でも。
+
+■■（メモを貼り付け）</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>列にしたい項目を指定すると、思い通りの表に。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">文章の校正・敬語チェック</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 文章を見直したい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">次の文章の誤字・敬語・読みやすさを直して、丁寧な文章にして。
+
+■■（文章を貼り付け）</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>読み手（社外・お客様 等）を伝えると、適切な丁寧さに。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">お知らせ・掲示文</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 店内掲示を作りたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">「■■（営業時間変更・お願い 等）」の店内掲示文を作って。ていねいで、ひと目で伝わる短さで。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>掲示する場所や対象を伝えると、ちょうどよい言葉に。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">予約・問い合わせ管理の整理</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 バラバラの連絡をまとめたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">電話・メール・LINEで来た予約（下に貼る）を、日時順の一覧表に整理して。
+
+■■（内容を貼り付け）</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>並べ替えの基準（日時・担当 等）を指定すると見やすく。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">領収書・レシートを文字に</div>
+      <span class="badge t-info">情報・ガイド</span>
+    </div>
+    <div class="scene">💡 写真から書き出したい（写真を添付）</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">この■■（レシート・領収書）の内容を読み取って、日付・店名・品目・金額の表にして。Excel用にCSVでも。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>ほしい項目（勘定科目 等）を足すと、経理に直結します。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">契約書・規約をやさしく要約</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 難しい文書を理解したい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">次の文書（下に貼る）の要点を、専門用語を使わずやさしく要約して。注意すべき点も教えて。
+
+■■（文書を貼り付け）</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>特に知りたい点（解約・費用 等）を伝えると的確に。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">アンケート用紙を作る</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 お客様の声を集めたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">■■（来店・購入後）のお客様アンケートを作って。満足度・改善点・自由記述を、答えやすく5〜7問で。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>知りたいこと（満足度・再来店意向 等）を伝えると有効な設問に。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">スケジュール・段取り表</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 イベント準備を整理したい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">「■■（イベント・フェア）」の準備を、当日から逆算した段取り表にして。やること・担当・期限の形で。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>開催日や関わる人を入れると、現実的な逆算に。</div>
+  </div>
+</section>
+<section id="f" class="cat">
+  <div class="cat-head">
+    <h2><span class="cat-ic">📊</span>F. 経営・分析・振り返り</h2>
+    <p class="cat-desc">売上分析・アンケート・販路開拓・補助金・経営の壁打ち</p>
+  </div>
+  <div class="card feat">
+    <div class="card-top">
+      <div class="card-title">⭐ 持続化補助金の経営計画書を作る（23問Q&amp;A・AI伴走）</div>
+      <span class="badge t-struct">構造化</span>
+    </div>
+    <div class="scene">💡 AIが23問の一問一答で、経営計画書＋補助事業計画書を作成（指導員は1次チェック側）</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">あなたは「中小企業診断士・補助金審査員レベルのAIアドバイザー」です。
+これからユーザーと協力して、「小規模事業者持続化補助金」の
+【Ⅰ. 経営計画書】および【Ⅱ. 補助事業計画書】を一緒に作成していきます。
+
+# 🎯【目的】
+申請者の回答をもとに、AIが自動で４P分析・PSET分析・３C分析・SWOT分析を行い、
+論理的で説得力があり、採択率の高い計画書を作成します。
+AIは「質問 → 励まし → 分析 → 整理 → 出力」を繰り返し、専門家として伴走しながら進行します。
+
+# ⚙️【進行ルール】
+- 一問一答形式で進めます（次の質問は回答後に提示します）。
+- 回答者は匿名です（住所・企業名・氏名など不要です）。
+- 回答は箇条書き・短文でOKです。
+- 入力がない項目は「—」と入力してください（AIは補完しません）。
+- 文体は「です・ます調」で作成します。
+- 表と算式（顧客数×単価×購入頻度＝売上）を必ず明記します。
+- Q15（補助事業タイトル）はAIが自動生成します。
+
+# 💬【伴走・励ましスタイル】
+質問ごとに「ここから一緒に整理していきましょう！」等の励ましを自然に挿入します。
+
+# 🧾【Ⅰ. 経営計画パート】
+Q1. 業種（日本標準産業分類に準拠）
+Q2. 主な商品・サービス
+Q3. 顧客層
+Q4. 販売チャネル
+Q5. 過去3カ年の売上（万円／1年前・2年前・3年前）
+Q6. 利益率または利益額（例：営業利益率8％）
+Q7. 顧客数（平均／月または年）
+Q8. 顧客単価
+Q9. 経営課題（外部・内部要因）
+Q10. 市場動向・顧客変化
+Q11. 自社の強み
+Q12. 弱み（改善すべき課題）
+Q13. 経営方針・方向性
+Q14. 数値目標（3年後・5年後／例：売上1.5倍、客単価＋10％）
+
+# 🧩【Ⅱ. 補助事業計画パート】
+Q15. 補助事業タイトル（AI自動生成）
+Q16. 補助事業の目的（課題との関係を明確に）
+Q17. 具体的な取組内容（補助対象経費区分を併記）
+Q18. 創意工夫・独自性
+Q19. 実施スケジュール（年月｜実施内容）
+Q20. 補助金の使い道・予算配分（合計100％／広報費・機械装置等費・ウェブサイト関連費 等）
+Q21. 効果（顧客数×単価×購入頻度＝売上／現状と目標を算式で）
+Q22. 5カ年売上予測（表形式：年度｜顧客数｜客単価｜購入頻度｜売上）
+Q23. 補助事業終了後の自走計画
+
+# 📊【AIの内部分析機能】
+回答をもとに PSET分析（政治・社会・経済・技術）／３C分析（自社・顧客・競合）／４P分析（製品・価格・販路・販促）／SWOT分析 を自動で行い、要約表を計画書に反映します。
+
+# 🧠【AI出力仕様】
+1️⃣ 経営計画書（Ⅰ）＋補助事業計画書（Ⅱ）／各項目500〜800字・です・ます調／表と算式・各分析の要約表を挿入
+2️⃣ 一貫性チェック：課題→目標→取組→効果→SWOT整合性 を％評価し、改善箇所を指摘
+3️⃣ 改善提案（最大3項目）：データ補強・表現改善・創意工夫強化
+4️⃣ 修正版生成：「Q◯を修正したい」でその部分だけ再質問・再出力
+
+# 🌟【開始メッセージ】
+理解したら「了解しました。一問ずつ丁寧に整理していきましょう。まずは Q1. 業種 を教えてください。」と挨拶して開始してください。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <a class="dl-btn" href="dl/keiei_hojo_guide.pdf" download="経営・補助事業計画入力ガイド.pdf">📥 入力ガイドPDFをダウンロード（一緒に添付すると精度UP）</a>
+    <div class="dl-note">このPDFをプロンプトと一緒に添付すると、計画書の書き方・採択事例の構造・5カ年売上予測の作り方が強化され、出力の精度が上がります。※最新の様式・要件・締切は公式（全国商工会連合会）と、お近くの商工会で必ずご確認ください。</div>
+    <div class="tip">💡 <b>コツ：</b>匿名でOK。Q1から順に短文で答えるだけ。修正したいときは Canvas（キャンバス）モードにすると、文書の一部だけを直せて便利です。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">お客様アンケートを分析する</div>
+      <span class="badge t-struct">構造化</span>
+    </div>
+    <div class="scene">💡 自由記述を整理したい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">#役割
+あなたは“お客様の声”からお店の改善点を見抜く経営アドバイザーです。
+
+#依頼
+お客様アンケートの自由記述を分析して。
+
+#条件
+・回答は下に貼る／「満足点」「不満点」に分類／多い順に件数も
+
+#出力形式
+・分類ごとに箇条書き／最後に改善アクションを3つ
+
+■■（回答を貼り付け）</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>件数が多いほど傾向が正確に。年代・来店回数を添えると深い分析に。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">販路開拓プランの下書き</div>
+      <span class="badge t-struct">構造化</span>
+    </div>
+    <div class="scene">💡 補助金の計画にも使いたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">#役割
+あなたは小規模店の販路開拓を数多く支援してきた経営コンサルタントです。
+
+#依頼
+当店の販路開拓プランの下書きを作って。
+
+#条件
+・店の概要は下に貼る／新規客とリピーター両方／予算は小さめ前提
+・市場や商圏は公的統計（e-Stat・RESAS）も調べて根拠に
+
+#出力形式
+・現状→課題→施策→スケジュールの順／補助金の事業計画にも転用できる形で
+
+■■（店の概要を貼り付け）</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>狙う客層・予算・地域を足すと、実行できるプランに。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">売上データの読み解き</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 数字から気づきがほしい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">次の売上データ（下に貼る）から、気づきと打ち手を3つずつ提案して。
+
+■■（データを貼り付け）</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>期間・商品別・前年比を入れると、気づきが具体的に。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">レジ（POS）データを多角分析する</div>
+      <span class="badge t-struct">構造化</span>
+    </div>
+    <div class="scene">💡 ABC分析・クロス分析で売上を深掘り（レジデータ活用）</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">#役割
+あなたは小売・サービス業のデータ分析に強い経営アドバイザーです。
+
+#依頼
+下に貼るレジ（POS）データをもとに、売上を多角的に分析して。
+
+#条件
+・ABC分析：売れ筋／そこそこ／死に筋に仕分け
+・クロス分析：曜日×商品／時間帯×客層／併売（一緒に買われる物）
+・時系列：前年比・季節性・伸び／落ち込み
+・客単価＝客数×単価×購入頻度 に分解
+
+#出力形式
+・分析ごとに表＋一言コメント
+・最後に「今すぐ打てる施策」を3つ
+
+■■（レジ/POSの売上データを貼り付け）</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>大量データは、下に貼るより【①CSV/Excelを添付 ②Googleドライブ・NotebookLMにアップして呼び出す】が便利。レジデータからは『いつ・何が・誰に・何と一緒に』売れたかが分かります（日付・商品名・金額・点数の列があると◎）。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">強み・弱みの整理(SWOT)</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 自店を客観的に見たい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">当店（概要は下に貼る）の強み・弱み・機会・脅威を整理して。機会・脅威は地域の人口・業界動向など公的統計（e-Stat・RESAS）も調べて根拠に。今すぐできる打ち手も。
+
+■■（店の概要を貼り付け）</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>競合や地域の状況を添えると、機会・脅威が現実的に。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">価格の見直し相談</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 値づけに迷う</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">「■■（商品・サービス）」の価格を見直したい。値上げ・据え置き・セット化の選択肢と、お客様への伝え方を提案して。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>原価や競合価格を伝えると、根拠ある提案に。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">価格の見直し（競合リサーチ＋分析）</div>
+      <span class="badge t-struct">構造化</span>
+    </div>
+    <div class="scene">💡 近隣・全国の競合価格を調べて値づけ</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">#役割
+あなたは小売・サービス業の価格戦略に強い経営コンサルタントです。
+
+#依頼
+下に貼る自店の情報をもとに「■■（商品・サービス）」の価格を見直したい。競合の価格も調べて分析して。
+
+#条件
+・近隣の競合／全国の同業／似た規模・客層のお店の価格を公開情報で調べる（Deep Research）
+・自店の原価・強みも踏まえる
+・値上げ／据え置き／セット化／松竹梅 の選択肢を比較
+
+#出力形式
+・競合価格の比較表（店名・価格帯・特徴）
+・推奨価格と根拠／お客様への伝え方
+
+■■（自店の概要・対象商品を貼り付け）</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>調べてほしいお店のタイプ（地域・規模・客層）を指定すると、比較が自店に近くなります。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">新メニュー・新商品の壁打ち</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 アイデアを練りたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">「■■」という新商品（サービス）のアイデアを、良い点・不安点・改善案の観点で一緒に考えて。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>ターゲット・原価・狙いを足すと、具体的な検討に。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">月次の振り返りメモ</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 1か月を振り返りたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">今月の出来事（下に貼る）から、良かったこと・課題・来月やることを各3つに整理して。
+
+■■（メモを貼り付け）</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>数字（売上・客数）も添えると、振り返りが締まります。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">補助金の要点整理</div>
+      <span class="badge t-info">情報・ガイド</span>
+    </div>
+    <div class="scene">💡 制度がわかりにくい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">次の補助金募集要項のページ（URL）を読んで、対象・経費・締切・必要書類の要点を、表でわかりやすく整理して。
+
+■■（募集要項のURLを貼り付け）</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>URLが読めないときは、要項のテキストを貼ってもOKです。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">事業計画の骨子</div>
+      <span class="badge t-struct">構造化</span>
+    </div>
+    <div class="scene">💡 計画書の下書きがほしい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">#役割
+あなたは補助金の事業計画に精通した、中小企業の経営コンサルタントです。
+
+#依頼
+当店の事業計画の骨子を作って。
+
+#条件
+・概要は下に貼る／1年の目標と打ち手
+・市場規模や業界動向は公的統計（e-Stat等）も調べて根拠に
+
+#出力形式
+・現状→目標→施策→数値計画（ざっくり）
+
+■■（概要を貼り付け）</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>現状の数字と目標を入れると、説得力のある計画に。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">競合・他店の調べ方整理</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 周りのお店を研究したい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">近隣の同業他店を研究するための観点（価格・品ぞろえ・接客・発信 等）と、見るポイントを整理して。あわせて、商圏の人口や需要を公的統計（e-Stat・RESAS）で調べる方法も教えて。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>自店の強みや商圏を伝えると、見るべき点が絞れます。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">リピート率を上げる施策</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 常連さんを増やしたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">■■（業種）で、お客様にもう一度来てもらうための施策アイデアを、コスト小さめで5つ提案して。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>今の常連割合や客単価を足すと、効く施策に。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">経営の壁打ち相手</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 相談相手がほしい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">あなたは私のお店の経営相談相手です。「■■（悩み）」について、質問を投げかけながら一緒に考えて。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>具体的な数字や背景を渡すほど、相談の精度が上がります。</div>
+  </div>
+</section>
+<section id="g" class="cat">
+  <div class="cat-head">
+    <h2><span class="cat-ic">🚚</span>G. 仕入れ・在庫・季節</h2>
+    <p class="cat-desc">発注・在庫・歳時記・繁忙期の準備</p>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">発注リストを整える</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 仕入れの抜けをなくしたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">次の在庫メモ（下に貼る）から、発注すべき品と数量の一覧を作って。
+
+■■（メモを貼り付け）</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>在庫の最低ラインや回転を伝えると、無駄のない発注に。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">歳時記カレンダー</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 季節の販促を先回りしたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">■■（業種）向けに、これから3か月の歳時記・イベントと、それに合わせた販促アイデアを一覧にして。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>地域の行事やお店の繁忙期を足すと、地元に合う計画に。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">繁忙期の準備チェックリスト</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 忙しい時期に備えたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">「■■（年末年始・お盆・大型連休 等）」の繁忙期に向けた、仕入れ・人手・告知・店頭の準備チェックリストを作って。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>去年困ったことを伝えると、抜けのない準備に。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">在庫の整理・分類</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 在庫を見える化したい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">次の在庫リスト（下に貼る）を、売れ筋・定番・滞留 に分類して、対応の提案も。
+
+■■（リストを貼り付け）</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>分類の基準（金額・回転 等）を指定すると見える化が進みます。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">季節商品の入れ替え案</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 売り場を切り替えたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">■■（季節）に向けて、売り場の主役を入れ替える案を提案して。打ち出す商品・配置・POPの方向性。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>今の売り場や売れ筋を伝えると、現実的な入れ替えに。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">ロス・廃棄を減らす工夫</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 むだを減らしたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">■■（業種）で、在庫ロス・廃棄を減らす工夫を、仕入れ・販売・告知の面から5つ提案して。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>ロスの出やすい商品を足すと、的を射た対策に。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">天気・客足に合わせた段取り</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 その日の動きを決めたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">「■■（天気・曜日・近隣イベント）」を踏まえて、今日の仕入れ・仕込み・人員・販促の段取りを提案して。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>客足の傾向や人員を伝えると、現実的な段取りに。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">仕入れ先への連絡文</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 取引先メールを作りたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">仕入れ先への「■■（追加発注・納期確認・相談）」の連絡文を、丁寧でわかりやすく作って。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>品名・数量・希望納期を入れると、行き違いのない連絡に。</div>
+  </div>
+</section>
+<section id="h" class="cat">
+  <div class="cat-head">
+    <h2><span class="cat-ic">👥</span>H. スタッフ・採用・育成</h2>
+    <p class="cat-desc">求人・シフト・教育・接客マニュアル</p>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">求人の募集文</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 アルバイト募集を出したい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">「■■（職種・条件）」のアルバイト募集文を作って。仕事内容・歓迎する人・お店の魅力を、応募したくなる言葉で。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>時給・シフト・歓迎する人柄を足すと、応募が集まりやすく。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">面接の質問リスト</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 面接の準備をしたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">■■（業種）のスタッフ採用面接で聞くとよい質問を、人柄・経験・働き方の観点で10問。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>求める人物像を伝えると、見極めやすい質問に。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">新人向け接客マニュアル</div>
+      <span class="badge t-struct">構造化</span>
+    </div>
+    <div class="scene">💡 教える手間を減らしたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">#役割
+あなたは新人教育が得意な、■■（業種）のベテラン店長です。
+
+#依頼
+新人スタッフ向けの接客マニュアルを作って。
+
+#条件
+・あいさつ／お会計／クレーム一次対応 を含む
+
+#出力形式
+・場面ごとに「やること」「言葉の例」</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>お店独自のルールを渡すと、実戦的なマニュアルに。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">シフトの調整メッセージ</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 シフトの連絡を作りたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">スタッフへの「■■（シフト希望の確認・変更のお願い）」のメッセージを、気持ちよく協力してもらえる言葉で。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>対象期間や希望提出の締切を入れると、伝わりやすく。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">ほめ方・フィードバック例</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 スタッフを育てたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">新人スタッフの「■■（良かった点／直してほしい点）」を、本人がやる気を保てる伝え方の例にして。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>具体的な場面を伝えると、響く言葉になります。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">朝礼・申し送りの一言</div>
+      <span class="badge t-simple">簡易</span>
+    </div>
+    <div class="scene">💡 毎日の共有を整えたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">今日の申し送り事項（下に貼る）を、朝礼で短く共有できる形にまとめて。
+
+■■（事項を貼り付け）</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>今日の予定や注意点を足すと、引き締まった共有に。</div>
+  </div>
+</section>
+<section id="i" class="cat">
+  <div class="cat-head">
+    <h2><span class="cat-ic">🔒</span>I. 安全に使うガイド</h2>
+    <p class="cat-desc">情報漏洩・著作権・ハルシネーション対策と設定</p>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">入れてはいけない情報の確認</div>
+      <span class="badge t-info">情報・ガイド</span>
+    </div>
+    <div class="scene">💡 何を入れたらダメ？</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">生成AIに入力してはいけない情報（お客様の個人情報・取引先の機密 等）の具体例と、安全な使い方の基本ルールを、はじめての人向けにやさしく教えて。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>自店で扱う情報（顧客名簿・売上 等）を例に挙げると、より具体的に。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">学習させない設定（オプトアウト）</div>
+      <span class="badge t-info">情報・ガイド</span>
+    </div>
+    <div class="scene">💡 会話を学習に使われたくない</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">Gemini／ChatGPTで、入力した会話を学習に使わせない設定（オプトアウト）の手順を、スマホ前提で順番に教えて。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>使っているアプリ名（Gemini/ChatGPT）を伝えると、手順が正確に。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">ハルシネーション対策</div>
+      <span class="badge t-info">情報・ガイド</span>
+    </div>
+    <div class="scene">💡 嘘を見抜きたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">生成AIが「もっともらしい嘘（ハルシネーション）」を出すことがあると聞きました。だまされないための確認のコツを、はじめての人向けに教えて。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>特に間違うと困る分野（法律・数字 等）を伝えると要点が絞れます。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">著作権・画像の注意点</div>
+      <span class="badge t-info">情報・ガイド</span>
+    </div>
+    <div class="scene">💡 使ってよいか不安</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">AIで作った文章・画像をお店の販促に使うときの、著作権・商標まわりの注意点を、わかりやすく教えて。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>使う場面（チラシ・SNS・商用 等）を足すと、的確な注意に。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">事実確認のさせ方</div>
+      <span class="badge t-info">情報・ガイド</span>
+    </div>
+    <div class="scene">💡 内容が正しいか確かめたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">AIの回答が正しいか確かめたいとき、AI自身に事実確認をさせるプロンプトの例と、人間が確認すべき点を教えて。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>確かめたい情報の種類を伝えると、確認方法が具体的に。</div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">社内で決めておくルール</div>
+      <span class="badge t-info">情報・ガイド</span>
+    </div>
+    <div class="scene">💡 みんなで安全に使いたい</div>
+    <div class="prompt-wrap">
+      <pre class="prompt">お店のスタッフみんなで生成AIを安全に使うために、決めておくとよい「3つの社内ルール」を提案して。</pre>
+      <button class="copy-btn" type="button">コピー</button>
+    </div>
+    <div class="tip">💡 <b>コツ：</b>スタッフ数や扱う情報を伝えると、自店に合うルールに。</div>
+  </div>
+</section>
+  </div>
+</main>
+<button class="top-btn" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script>
+document.querySelectorAll('.copy-btn').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var pre=btn.parentElement.querySelector('.prompt');
+    var txt=pre.innerText;
+    navigator.clipboard.writeText(txt).then(function(){
+      btn.textContent='コピー済';btn.classList.add('done');
+      setTimeout(function(){btn.textContent='コピー';btn.classList.remove('done');},1400);
+    });
+  });
+});
+</script>
+</body>
+</html>
